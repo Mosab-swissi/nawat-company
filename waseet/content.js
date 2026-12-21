@@ -18,8 +18,8 @@ window.WaseetContent = {
       en: { title: 'Trade brokerage', desc: 'We connect you with the right party and follow the deal clearly from start to finish.', items: ['For merchants and business owners', 'Clear terms before we start'] },
       cta: { wa: 'مرحباً، أبي أستفسر عن الوساطة التجارية' } },
     { id: 'pos', icon: '🧾', featured: true, size: 'wide', image: 'nawat-pos.webp',
-      ar: { title: 'نواة بوز لنقاط البيع', desc: 'منظومة كاملة لإدارة المحل، تعمل حتى بدون إنترنت.', items: ['مبيعات ومخزون ومصاريف وديون', 'تجربة مجانية 10 أيام'] },
-      en: { title: 'Nawat POS', desc: 'A complete system to run your shop, working even offline.', items: ['Sales, stock, expenses and debts', 'Free 10-day trial'] },
+      ar: { title: 'نواة بوز لنقاط البيع', desc: 'منظومة كاملة لإدارة المحل، تعمل حتى بدون إنترنت.', items: ['مبيعات ومخزون ومصاريف وديون', 'تجربة مجانية 30 يوماً'] },
+      en: { title: 'Nawat POS', desc: 'A complete system to run your shop, working even offline.', items: ['Sales, stock, expenses and debts', 'Free 30-day trial'] },
       cta: { link: 'nawat' } },
     { id: 'software', icon: '💻',
       ar: { title: 'مواقع وتطبيقات وأنظمة', desc: 'قسم نواة يبني مواقع ومتاجر إلكترونية وأنظمة على مقاس شغلك.', items: ['مواقع ومتاجر إلكترونية', 'تطبيقات وأنظمة مخصصة'] },
@@ -37,7 +37,7 @@ window.WaseetContent = {
       ['التطبيق يحتاج حساب أو تسجيل؟', 'لا. تفتح التطبيق وتشوف الأسعار وتحسب تحويلك على طول، بدون تسجيل.'],
       ['كيف نثبّت التطبيق على الآيفون؟', 'افتح رابط التطبيق في Safari، واضغط زر المشاركة، وبعدها «إضافة إلى الشاشة الرئيسية». تطلعلك أيقونة زي أي تطبيق.'],
       ['لأي دول تقدروا تحوّلوا؟', 'الدول المتاحة حالياً تطلع في جدول الحوالات فوق مع سعر كل وحدة. لو الدولة اللي تبيها مش موجودة، اسألنا على واتساب.'],
-      ['شن هي نواة بوز؟', 'منظومة نقاط بيع من قسم نواة، تدير المبيعات والمخزون والمصاريف والديون، وتشتغل حتى لو النت مقطوع. تقدر تجربها مجاناً 10 أيام.'],
+      ['شن هي نواة بوز؟', 'منظومة نقاط بيع من قسم نواة، تدير المبيعات والمخزون والمصاريف والديون، وتشتغل حتى لو النت مقطوع. تقدر تجربها مجاناً 30 يوماً.'],
       ['وين مقركم؟', 'طرابلس، غوط الشعال، شارع عيادة الشفاء. تقدر تفتح الموقع على الخريطة من قسم «تواصل معانا».']
     ],
     en: [
@@ -45,7 +45,7 @@ window.WaseetContent = {
       ['Does the app need an account?', 'No. Open the app to see the rates and calculate your exchange right away, with no sign-up.'],
       ['How do I install the app on iPhone?', 'Open the app link in Safari, tap Share, then «Add to Home Screen». You get an icon like any other app.'],
       ['Which countries can you transfer to?', 'The countries available now are listed in the transfers table above with their rates. If yours is missing, ask us on WhatsApp.'],
-      ['What is Nawat POS?', 'A point-of-sale system from our Nawat division for sales, stock, expenses and debts. It keeps working offline. Try it free for 10 days.'],
+      ['What is Nawat POS?', 'A point-of-sale system from our Nawat division for sales, stock, expenses and debts. It keeps working offline. Try it free for 30 days.'],
       ['Where are you located?', 'Tripoli, Ghut Al-Shaal, Al-Shifa Clinic Street. Open it on the map from the contact section.']
     ]
   },
@@ -84,7 +84,7 @@ window.WaseetContent = {
       'app.pTitle': 'أسعار اليوم', 'app.pSell': 'بيع', 'app.n1': 'الأسعار', 'app.n2': 'الحاسبة', 'app.n3': 'الخدمات', 'app.n4': 'تواصل',
       'nawat.kicker': 'من قسم نواة للبرمجيات', 'nawat.h2': 'نواة بوز: محلك كامل في شاشة وحدة',
       'nawat.sub': 'نقطة بيع ومخزون ومصاريف وديون وتقارير، وتشتغل حتى لو النت مقطوع. مناسبة للمحلات والمطاعم والملابس والإلكترونيات.',
-      'nawat.p1': 'تعمل بدون إنترنت', 'nawat.p2': 'تجربة مجانية 10 أيام', 'nawat.p3': 'كمبيوتر وويب', 'nawat.btn': 'افتح موقع نواة بوز', 'nawat.video': 'شاهد المنظومة',
+      'nawat.p1': 'تعمل بدون إنترنت', 'nawat.p2': 'تجربة مجانية 30 يوماً', 'nawat.p3': 'كمبيوتر وويب', 'nawat.btn': 'افتح موقع نواة بوز', 'nawat.video': 'شاهد المنظومة',
       'why.kicker': 'ليش الوسيط؟', 'why.h2': 'نشتغل بوضوح… ونتابع لين النهاية',
       'why.w1': 'وضوح كامل', 'why.w1d': 'السعر والعمولة قدامك قبل أي معاملة.', 'why.w2': 'سرعة في الإنجاز', 'why.w2d': 'معاملاتك تنجز بأقل وقت وبدون تعقيد.',
       'why.w3': 'سرية وأمان', 'why.w3d': 'بياناتك ومعاملاتك محفوظة ومحمية.', 'why.w4': 'مقر معروف', 'why.w4d': 'تقدر تزورنا في طرابلس وتتعامل وجهاً لوجه.',
@@ -131,7 +131,7 @@ window.WaseetContent = {
       'app.pTitle': 'Today’s rates', 'app.pSell': 'Sell', 'app.n1': 'Rates', 'app.n2': 'Calculator', 'app.n3': 'Services', 'app.n4': 'Contact',
       'nawat.kicker': 'From our Nawat software division', 'nawat.h2': 'Nawat POS: your whole shop on one screen',
       'nawat.sub': 'Point of sale, stock, expenses, debts and reports, and it keeps working offline. Built for shops, restaurants, clothing and electronics stores.',
-      'nawat.p1': 'Works offline', 'nawat.p2': 'Free 10-day trial', 'nawat.p3': 'Desktop and web', 'nawat.btn': 'Open Nawat POS', 'nawat.video': 'Watch it in action',
+      'nawat.p1': 'Works offline', 'nawat.p2': 'Free 30-day trial', 'nawat.p3': 'Desktop and web', 'nawat.btn': 'Open Nawat POS', 'nawat.video': 'Watch it in action',
       'why.kicker': 'Why Al-Waseet', 'why.h2': 'Clear work, followed through to the end',
       'why.w1': 'Full clarity', 'why.w1d': 'Rate and fee shown before any deal.', 'why.w2': 'Fast service', 'why.w2d': 'Your deals done quickly, without hassle.',
       'why.w3': 'Privacy and security', 'why.w3d': 'Your data and deals are kept safe.', 'why.w4': 'A known office', 'why.w4d': 'Visit us in Tripoli and deal face to face.',
