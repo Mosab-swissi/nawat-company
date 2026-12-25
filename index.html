@@ -1,497 +1,193 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>نواة بوز | منظومة نقاط بيع تعمل بدون إنترنت</title>
-<meta name="description" content="منظومة نواة بوز لنقاط البيع: بيع بالباركود، مخزون وجرد، أرباح ومصروفات، ديون، ومزامنة سحابية. تعمل بدون إنترنت. نسخة تجريبية مجانية 30 يوماً.">
-<meta name="theme-color" content="#060b19">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نواة | منظومة مبيعات تبيع حتى بدون إنترنت</title>
+<meta name="description" content="كاشير ومخزون وديون وأرباح في برنامج واحد. يبيع بدون إنترنت، ويوصّلك أرقام محلك على هاتفك. جرّبه 30 يومًا مجانًا.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="نواة بوز — نقطة بيع كاملة تعمل حتى بدون إنترنت">
-<meta property="og:description" content="بيع، مخزون، أرباح، ديون وسحابة في منظومة واحدة. جرّبها مجاناً 30 يوماً.">
+<meta property="og:title" content="نواة | منظومة مبيعات تبيع حتى بدون إنترنت">
+<meta property="og:description" content="كاشير ومخزون وديون وأرباح في برنامج واحد. جرّبه 30 يومًا مجانًا.">
 <meta property="og:image" content="https://nawat.net.ly/media/nawat-pos-demo-poster.jpg">
 <meta property="og:url" content="https://nawat.net.ly/">
+<meta name="theme-color" content="#0c3f34">
 <link rel="icon" type="image/png" href="media/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#060b19;--bg2:#0b1430;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);
-  --text:#f4f6fb;--muted:#a9b3c9;--blue:#3b82f6;--indigo:#6366f1;--gold:#f5d27a;--green:#22c55e;
-  --r:22px;--max:1180px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:Alexandria,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img,video{max-width:100%;display:block}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-section{position:relative;padding:96px 0}
-.below{content-visibility:auto;contain-intrinsic-size:900px}
-.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
-  radial-gradient(900px 600px at 85% -10%,rgba(99,102,241,.28),transparent 70%),
-  radial-gradient(700px 500px at -10% 30%,rgba(59,130,246,.18),transparent 70%),
-  radial-gradient(800px 500px at 50% 110%,rgba(245,210,122,.08),transparent 70%),var(--bg)}
-.grid-bg{position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 70%)}
-
-/* nav */
-.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nav.solid{background:rgba(6,11,25,.78);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-color:var(--line)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-.brand img{width:38px;height:38px}
-.brand b{color:var(--gold)}
-.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
-.links a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;font-weight:800;padding:14px 26px;font-size:16px;transition:transform .2s ease,box-shadow .2s ease,background .2s;white-space:nowrap}
-.btn:active{transform:scale(.97)}
-.btn-main{background:linear-gradient(135deg,#4f46e5,#3b82f6);box-shadow:0 10px 30px rgba(59,130,246,.35);color:#fff}
-.btn-main:hover{box-shadow:0 16px 40px rgba(59,130,246,.5);transform:translateY(-2px)}
-.btn-ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff}
-.btn-ghost:hover{background:rgba(255,255,255,.1)}
-.btn-sm{padding:10px 18px;font-size:14px;border-radius:12px}
-
-/* hero */
-.hero{padding:140px 0 60px;min-height:100vh;display:flex;align-items:center}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(99,102,241,.14);border:1px solid rgba(129,140,248,.35);color:#c7d2fe;font-size:13px;font-weight:600}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ping 2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-h1{font-size:clamp(38px,5.4vw,68px);line-height:1.25;font-weight:800;margin:22px 0 20px;letter-spacing:-.5px}
-.grad{background:linear-gradient(120deg,#fff 10%,#a5b4fc 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:560px}
-.cta{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 26px}
-.trust{display:flex;flex-wrap:wrap;gap:10px}
-.trust span{font-size:13px;color:#d6dcea;background:var(--card);border:1px solid var(--line);padding:7px 13px;border-radius:999px}
-
-/* 3D device */
-.stage{perspective:1400px;position:relative}
-.scene{position:relative;transform-style:preserve-3d;transform:rotateY(-14deg) rotateX(8deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);will-change:transform}
-.monitor{position:relative;border-radius:20px;padding:12px;background:linear-gradient(160deg,#1f2a4a,#0c1328);box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.08);transform:translateZ(0)}
-.screen{border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0f172a}
-.screen img{width:100%;height:100%;object-fit:cover}
-.stand{width:28%;height:46px;margin:0 auto;background:linear-gradient(#1a2440,#0e152b);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
-.base{width:46%;height:10px;margin:0 auto;border-radius:10px;background:#141d38;box-shadow:0 18px 30px rgba(0,0,0,.5)}
-.chip3d{position:absolute;display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:16px;background:rgba(15,23,42,.82);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:13px;white-space:nowrap;animation:float 6s ease-in-out infinite}
-.chip3d .e{font-size:22px}
-.chip3d small{display:block;color:var(--muted);font-size:11px}
-.chip3d strong{font-size:15px}
-.c1{top:-6%;right:-6%;transform:translateZ(90px)}
-.c2{bottom:20%;left:-10%;transform:translateZ(120px);animation-delay:-2s}
-.c3{bottom:-2%;right:8%;transform:translateZ(70px);animation-delay:-4s}
-@keyframes float{50%{translate:0 -10px}}
-
-/* sections */
-.kicker{color:var(--gold);font-weight:800;font-size:14px;letter-spacing:.5px}
-h2{font-size:clamp(28px,3.6vw,44px);line-height:1.3;margin:10px 0 14px;font-weight:800}
-.sub{color:var(--muted);max-width:640px;font-size:17px}
-.head{margin-bottom:46px}
-.center{text-align:center}.center .sub{margin:0 auto}
-
-.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
-.card:hover{transform:translateY(-6px);border-color:rgba(129,140,248,.45);background:rgba(255,255,255,.05)}
-.card .ic{font-size:30px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(99,102,241,.25),rgba(59,130,246,.08));border:1px solid rgba(129,140,248,.25);margin-bottom:16px}
-.card h3{font-size:19px;margin-bottom:6px}
-.card p{color:var(--muted);font-size:14.5px}
-.wide{grid-column:span 2}
-.tall{grid-row:span 2}
-.card.hl{background:linear-gradient(160deg,rgba(79,70,229,.28),rgba(59,130,246,.06) 60%);border-color:rgba(129,140,248,.35)}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.tags span{font-size:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:#dbe2f0}
-
-.trades{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.trade{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:transform .3s,border-color .3s}
-.trade:hover{transform:translateY(-4px) rotateX(4deg);border-color:rgba(245,210,122,.45)}
-.trade .e{font-size:34px;line-height:1}
-.trade h4{font-size:16px}
-.trade p{font-size:13px;color:var(--muted)}
-
-.demo{perspective:1600px}
-.frame{max-width:980px;margin:0 auto;border-radius:24px;padding:10px;background:linear-gradient(160deg,#1f2a4a,#0c1328);box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotateX(18deg) scale(.94);transform-origin:50% 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.frame.in{transform:none}
-.frame{position:relative}
-.frame .snd{position:absolute;top:22px;right:22px;z-index:2;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#fff;background:rgba(12,19,40,.82);box-shadow:0 4px 18px rgba(0,0,0,.4)}
-.frame video{border-radius:16px;width:100%;aspect-ratio:16/9;background:#0f172a}
-
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
-.step{padding:28px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:18px;left:20px;font-size:54px;font-weight:800;color:rgba(255,255,255,.06)}
-.step .e{font-size:34px}
-.step h3{margin:10px 0 4px;font-size:20px}
-.step p{color:var(--muted);font-size:14.5px}
-
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-
-details{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 22px;margin-bottom:12px}
-summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1;transition:transform .3s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);margin-top:10px;font-size:15px}
-
-.band{border-radius:28px;padding:56px 36px;text-align:center;background:radial-gradient(600px 300px at 80% 0,rgba(245,210,122,.18),transparent 70%),linear-gradient(135deg,#312e81,#1e3a8a);border:1px solid rgba(255,255,255,.12);box-shadow:0 40px 80px rgba(30,58,138,.35)}
-.band h2{margin-top:0}
-.band .cta{justify-content:center;margin-bottom:0}
-
-footer{border-top:1px solid var(--line);padding:46px 0 110px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-footer a:hover{color:#fff}
-.parent{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;border:1px solid rgba(201,162,75,.35);background:rgba(201,162,75,.08);color:#f1dca8;font-weight:600}
-
-/* floating WhatsApp */
-.wa{position:fixed;z-index:60;left:max(18px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;padding:0 20px 0 8px;height:60px;border-radius:999px;background:#25d366;color:#05230f;font-weight:800;box-shadow:0 14px 34px rgba(37,211,102,.45);transition:transform .2s}
-.wa:hover{transform:translateY(-3px) scale(1.03)}
-.wa .ico{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;position:relative}
-.wa .ico::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid rgba(255,255,255,.7);animation:ring 2.2s infinite}
-@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.35);opacity:0}}
-.wa svg{width:28px;height:28px}
-
-/* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-/* QR: scan on the phone, share to the computer, campaign files */
-.qrbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:center;padding:40px;border-radius:var(--r);background:linear-gradient(135deg,rgba(79,70,229,.16),rgba(59,130,246,.06));border:1px solid var(--line)}
-.qrcard{position:relative;background:#fff;border-radius:26px;padding:18px;box-shadow:0 0 0 4px rgba(245,210,122,.75),0 30px 60px rgba(0,0,0,.45);justify-self:center;width:100%;max-width:320px}
-.qrcard img{display:block;width:100%;height:auto;border-radius:12px}
-.qrcard .scanline{position:absolute;left:18px;right:18px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#f5d27a,transparent);box-shadow:0 0 18px #f5d27a;top:18px;animation:scan 2.6s ease-in-out infinite}
-@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(280px)}}
-.qrbox h2{font-size:clamp(26px,3.4vw,38px);line-height:1.3;margin:8px 0 10px}
-.qrsteps{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
-.qrsteps span{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-size:14px;font-weight:600}
-.qrfiles{display:flex;flex-wrap:wrap;gap:10px}
-.qrfiles .btn{padding:11px 16px;font-size:14px}
-.qrshare{display:none;gap:10px;flex-wrap:wrap;margin-top:14px}
-.is-phone .qrshare{display:flex}
-.qrtoast{position:fixed;inset:auto 16px 96px 16px;z-index:60;max-width:560px;margin:0 auto;padding:14px 16px;border-radius:16px;background:#0f1a3d;border:1px solid rgba(245,210,122,.45);box-shadow:0 20px 50px rgba(0,0,0,.5);display:none;gap:12px;align-items:center;font-size:14px}
-.qrtoast.show{display:flex}.qrtoast b{color:var(--gold)}.qrtoast .x{margin-inline-start:auto;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.qrcard .scanline{display:none}}
-@media (max-width:980px){.qrbox{grid-template-columns:1fr;padding:26px}.qrcard{order:-1;max-width:260px}@keyframes scan{50%{transform:translateY(220px)}}}
-
-@media (max-width:980px){
-  .hero{padding-top:110px;min-height:auto}
-  .hero .wrap{grid-template-columns:1fr;gap:44px}
-  .scene{transform:rotateY(-8deg) rotateX(6deg)}
-  .bento{grid-template-columns:repeat(2,1fr)}
-  .services,.steps{grid-template-columns:1fr}
-  .links{display:none}
-}
-@media (max-width:600px){
-  section{padding:70px 0}
-  .bento{grid-template-columns:1fr}.wide{grid-column:auto}.tall{grid-row:auto}
-  .cta .btn{width:100%}
-  .c1{right:-2%}.c2{left:-2%}
-  .chip3d{padding:9px 12px;font-size:12px}.chip3d .e{font-size:18px}
-  .wa{padding:0;width:60px;justify-content:center}.wa span{display:none}
-  .nav .btn-sm{display:none}
-  .band{padding:40px 20px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}.frame{transform:none}
-}
-</style>
+<link rel="preload" href="media/fonts/alexandria-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>try{var t=localStorage.getItem('nawat_theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<div class="sky"></div>
-
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="brand"><img src="media/nawat-mark.png" alt="" width="38" height="38">نواة<b>.</b></a>
-    <div class="links">
-      <a href="#features">المميزات</a>
-      <a href="#premium">الخدمات المدفوعة</a>
-      <a href="#trades">الأنشطة</a>
-      <a href="#demo">العرض</a>
-      <a href="#start">ابدأ</a>
-      <a href="#qr">QR</a>
-      <a href="#faq">أسئلة</a>
-      <a href="waseet/">الوسيط</a>
-    </div>
-    <a class="btn btn-main btn-sm js-dl" href="#start">⬇️ حمّل مجاناً</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="grid-bg"></div>
-  <div class="wrap">
-    <div>
-      <span class="pill"><span class="dot"></span>الإصدار 3.8.5 — أوامر شراء واستلام بالباركود، وسقف دين للزبون، وعروض ونقاط وتوصيل</span>
-      <h1>نقطة بيع كاملة<br><span class="grad">تشتغل حتى بدون إنترنت.</span></h1>
-      <p class="lead">منظومة <strong>نواة بوز</strong> تدير محلك من شاشة واحدة: البيع بالباركود، المخزون والجرد، الأرباح والمصروفات، الديون، ومزامنة مع السحابة متى ما توفّر الإنترنت.</p>
-      <div class="cta">
-        <a class="btn btn-main js-dl" href="#start">⬇️ جرّبها مجاناً 30 يوماً</a>
-        <a class="btn btn-ghost" href="#demo">▶️ شاهد العرض (دقيقة ونصف)</a>
-      </div>
-      <div class="trust">
-        <span>📴 تعمل أوفلاين</span><span>🔑 رخصة مدى الحياة</span><span>🖨️ باركود وطابعات حرارية</span><span>☁️ نسخة سحابية</span>
-      </div>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="scene" id="scene">
-        <div class="monitor"><div class="screen"><img src="media/nawat-pos-demo-poster.jpg" alt="" width="1280" height="720" fetchpriority="high"></div></div>
-        <div class="stand"></div><div class="base"></div>
-        <div class="chip3d c1"><span class="e">💰</span><span><small>أرباح الأسبوع</small><strong>+4,041 د.ل</strong></span></div>
-        <div class="chip3d c2"><span class="e">🧾</span><span><small>فاتورة #34</small><strong>تم الدفع نقداً</strong></span></div>
-        <div class="chip3d c3"><span class="e">📦</span><span><small>تنبيه المخزون</small><strong>3 أصناف ناقصة</strong></span></div>
-      </div>
-    </div>
+<a class="skip" href="#main" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<header class="bar" id="top">
+  <a class="brand" href="#top"><img src="media/nawat-mark.png" alt="" width="40" height="37"><span data-en="Nawat">نواة</span></a>
+  <nav aria-label="أقسام الصفحة" data-en-label="Sections">
+    <a href="#day" data-en="Your day">يومك</a>
+    <a href="#trades" data-en="Trades">الأنشطة</a>
+    <a href="#assistant" data-en="Assistant">المساعد</a>
+    <a href="#prices" data-en="Prices">الأسعار</a>
+    <a href="#contact" data-en="Contact">تواصل</a>
+  </nav>
+  <div class="tools">
+    <button type="button" id="lang" lang="en" aria-label="English">English</button>
+    <button type="button" id="theme" class="round" aria-label="تبديل الوضع الليلي" data-en-label="Switch dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button>
+    <a class="btn gold small" href="#start" data-en="Free trial">جرّب مجانًا</a>
   </div>
 </header>
 
-<section id="features" class="below">
-  <div class="wrap">
-    <div class="head center rv">
-      <div class="kicker">كل اللي يحتاجه محلك</div>
-      <h2>منظومة واحدة… بدل عشر دفاتر 📒</h2>
-      <p class="sub">من أول بيعة في الصباح لين تقرير آخر الشهر، كل شي محسوب ومرتب وقدامك.</p>
-    </div>
-    <div class="bento">
-      <div class="card hl wide tall rv">
-        <div class="ic">🛒</div>
-        <h3>نقطة بيع سريعة</h3>
-        <p>ابحث بالاسم أو امسح الباركود والصنف ينزل في الفاتورة. خصم وضريبة، أكثر من فاتورة مفتوحة، وطباعة حرارية أو A4 أو PDF.</p>
-        <div class="tags"><span>💵 نقدي</span><span>💳 بطاقة</span><span>🏦 تحويل</span><span>🔀 هجين</span><span>📝 بالآجل</span></div>
+<main id="main">
+<section class="hero">
+  <div class="lead">
+    <div class="pitch">
+      <h1 data-en="Sell, even when the internet is down.">بيع، حتى لو انقطع النت.</h1>
+      <p data-en="Nawat runs your shop: till, stock, customer debts and profit, all in one program. And your figures reach your phone wherever you are.">نواة تدير محلك: الكاشير والمخزون والديون والأرباح في برنامج واحد. وأرقام المحل توصلك على هاتفك وين ما كنت.</p>
+      <div class="acts">
+        <a class="btn gold" data-demo href="https://app.nawat.net.ly/?demo=1" data-en="Try it now, no sign-up">جرّبها توا، بلا تسجيل</a>
+        <a class="btn line" href="#start" data-en="Download for Windows">نزّلها لويندوز</a>
+        <a class="btn line" data-wa href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.200 18.800z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.600-2-1-1 .8a4 4 0 0 1-1.700-1.700l.8-1-1-2z"/></svg><bdi data-phone>+218 92 349 7337</bdi></a>
       </div>
-      <div class="card wide rv"><div class="ic">📦</div><h3>مخزون وجرد ذكي</h3><p>جرد حسب كل تصنيف، تنبيه النواقص، إدارة التالف والهدر، وسجل لكل حركة.</p></div>
-      <div class="card rv"><div class="ic">📊</div><h3>تقارير وأرباح</h3><p>يومي وأسبوعي وشهري، وتقرير مبيعات لكل مستخدم PDF وExcel.</p></div>
-      <div class="card rv"><div class="ic">🤝</div><h3>الديون والمستحقات</h3><p>اللي لك واللي عليك، سداد جزئي، وكشف لكل زبون ومورد.</p></div>
-      <div class="card rv"><div class="ic">🚚</div><h3>المشتريات</h3><p>فواتير الموردين والمدفوع والباقي، والمخزون يزيد تلقائياً.</p></div>
-      <div class="card rv"><div class="ic">💲</div><h3>الدولار وسعر الصرف</h3><p>أسعار بالدولار تتحدث مع سعر الصرف اللي تحدده.</p></div>
-      <div class="card rv"><div class="ic">🏦</div><h3>الخزينة والمصروفات</h3><p>نقدي وبطاقة وتحويل، والمصروفات تتوزع على أيامها في صافي الربح.</p></div>
-      <div class="card rv"><div class="ic">👥</div><h3>مستخدمين وصلاحيات</h3><p>مدير وكاشير، وسجل نشاطات يوضح شنو صار ومنو داره.</p></div>
-      <div class="card wide rv"><div class="ic">☁️</div><h3>سحابة ومتجر إلكتروني</h3><p>الجهاز يتزامن مع النسخة السحابية، فتتابع محلك من أي مكان، ومتجر إلكتروني يستقبل طلبات زبائنك.</p></div>
-      <div class="card wide rv"><div class="ic">🏷️</div><h3>ملصقات الباركود والاستيراد</h3><p>اطبع ملصقات باركود لمنتجاتك، واستورد أو صدّر كل المنتجات من ملف Excel دفعة واحدة.</p></div>
     </div>
+    <div class="scene" id="scene" role="img" aria-label="كاونتر محل عليه نواة: الشاشة والطابعة وهاتف صاحب المحل" data-en-label="A shop counter running Nawat: the till, the printer and the owner's phone"><img src="media/counter.webp" alt="" width="1400" height="1060" fetchpriority="high"></div>
   </div>
-</section>
 
-<section id="premium" class="below">
-  <div class="wrap">
-    <div class="head center rv">
-      <div class="kicker">خدمات مدفوعة · اشتراك</div>
-      <h2>كبّر محلك بالسحابة والمتجر والتيليجرام والمساعد الذكي 🚀</h2>
-      <p class="sub">المنظومة الأساسية تكفي لإدارة المحل. ولما تبي تكبر، فعّل الخدمات هذي باشتراك: تتابع من أي مكان، تبيع أونلاين، وعندك مساعد يشتغل معاك في الجرد والمحاسبة والمبيعات.</p>
+  <div class="counter" id="till">
+    <div class="shelf">
+      <p class="hint" data-en="This till works. Tap a product.">الكاشير هذا يخدم. اضغط على صنف.</p>
+      <div class="goods" id="goods"></div>
     </div>
-    <div class="bento">
-      <div class="card wide rv"><div class="ic">☁️</div><h3>النسخة السحابية</h3><p>جهاز المحل يتزامن مع السحابة: تشوف المبيعات والأرباح والمخزون من التلفون أو أي كمبيوتر، وبياناتك محفوظة لو صار شي للجهاز. ولما ينقطع النت، المحل يكمل يبيع عادي ويتزامن بعدين.</p><div class="tags"><span>📱 من أي مكان</span><span>🔄 مزامنة تلقائية</span><span>🛡️ نسخة احتياطية</span></div></div>
-      <div class="card wide rv"><div class="ic">🛍️</div><h3>متجر إلكتروني متكامل</h3><p>متجر باسم محلك بأسعارك ومخزونك الحقيقي: أي تعديل في المنظومة يوصل للمتجر في ثواني، والطلبات توصلك في المنظومة مباشرة. رابط وQR تنشرهم لزبائنك.</p><div class="tags"><span>🔗 رابط خاص بمحلك</span><span>📦 مخزون حقيقي</span><span>🧾 الطلبات في المنظومة</span></div></div>
-      <div class="card wide rv"><div class="ic">📨</div><h3>تقارير التيليجرام</h3><p>بوت تيليجرام خاص بمحلك يوصّلك فتح وقفل المحل، وقفل الدرج اليومي، والتقرير الشهري، وأي تحليل من المساعد الذكي. <b>مجاني مع شراء المنظومة</b> (كود التفعيل)، ومع اشتراك السحابة.</p><div class="tags"><span>🔔 لحظة بلحظة</span><span>📴 ينتظر لين يرجع النت</span><span>🎁 مجاناً مع الرخصة</span></div></div>
-      <div class="card hl wide tall rv"><div class="ic">✨</div><h3>مساعد نوات الذكي: أونلاين وأوفلاين</h3><p>مساعد فاهم المنظومة من أول يوم. قوله بكلامك وهو يحلل وينفّذ بعد موافقتك:</p>
-        <ul style="margin:10px 0 0;padding-inline-start:20px;line-height:1.9">
-          <li>«حلل مبيعات الشهر اللي فات» و«قيّم أداء الموظفين»: أرقام ونصايح عملية.</li>
-          <li>«ضيف منتج…»، «زيد 10% على الشواحن»، «ضيف صور للمنتجات اللي ما عندهاش»: يضيف ويعدّل ويحط صور مجانية مناسبة باش تطلع حلوة في المتجر.</li>
-          <li>صوّر فاتورة المورد أو ارفقها صورة أو PDF: يقراها، يطابق الأصناف، تراجعها وتعدّلها، وتتسجل في المشتريات والمخزون.</li>
-          <li>«ابعته للتيليجرام»: أي تحليل أو تقرير يوصلك على بوت محلك.</li>
-          <li>بدون إنترنت؟ يكمل معاك: يجاوب من أرقام محلك ويقرا الفواتير على الجهاز نفسه.</li>
-        </ul>
-        <div class="tags"><span>📊 جرد ومحاسبة</span><span>📈 نمو المبيعات</span><span>✅ ما ينفّذ إلا بموافقتك</span></div></div>
+    <div class="paper-slot">
+      <div class="paper">
+        <div class="paper-head"><b data-en="Oasis Grocery">بقالة الواحة</b><span id="inv">#1042</span></div>
+        <ul id="lines" aria-live="polite"></ul>
+        <div class="sum"><span data-en="Total">الإجمالي</span><b><bdi id="total">0.00</bdi> <small data-en="LYD">د.ل</small></b></div>
+        <button type="button" class="btn pay" id="pay" disabled data-en="Take the money">اقبض</button>
+      </div>
     </div>
-    <p class="sub center rv" style="margin-top:22px">الخدمات المدفوعة اختيارية وتتفعّل باشتراك. تواصل معانا على واتساب للتفاصيل والأسعار.</p>
-  </div>
-</section>
-
-<section id="trades" class="below">
-  <div class="wrap">
-    <div class="head center rv">
-      <div class="kicker">تخصص المحل</div>
-      <h2>تناسب أغلب الأنشطة في السوق 🏪</h2>
-      <p class="sub">اختار تخصص محلك من الإعدادات، وتظهرلك أدوات نشاطك بس.</p>
-    </div>
-    <div class="trades">
-      <div class="trade rv"><span class="e">🛒</span><div><h4>سوبرماركت ومواد غذائية</h4><p>بيع بالقطعة وبالميزان.</p></div></div>
-      <div class="trade rv"><span class="e">👕</span><div><h4>ملابس وأحذية</h4><p>مقاسات وألوان يختارها الكاشير عند البيع.</p></div></div>
-      <div class="trade rv"><span class="e">📱</span><div><h4>هواتف وإلكترونيات</h4><p>مع قسم الصيانة وتذاكر الأجهزة.</p></div></div>
-      <div class="trade rv"><span class="e">💊</span><div><h4>صيدليات</h4><p>بيع بالشريط وبالعلبة.</p></div></div>
-      <div class="trade rv"><span class="e">📦</span><div><h4>جملة</h4><p>بالكرتونة وبالقطعة.</p></div></div>
-      <div class="trade rv"><span class="e">🍽️</span><div><h4>مطاعم ومقاهي</h4><p>طاولات، طلب داخلي وخارجي.</p></div></div>
-      <div class="trade rv"><span class="e">🥐</span><div><h4>مخابز وحلويات</h4><p>متابعة المواد الخام المستهلكة.</p></div></div>
-      <div class="trade rv"><span class="e">🧰</span><div><h4>تجزئة عامة</h4><p>بيع بالقطعة لأي نشاط.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="demo" class="below">
-  <div class="wrap">
-    <div class="head center rv">
-      <div class="kicker">شوفها وهي تشتغل</div>
-      <h2>جولة في المنظومة خلال دقيقة ونصف 🎬</h2>
-    </div>
-    <div class="demo">
-      <div class="frame" id="frame">
-        <video id="vid" controls muted loop playsinline preload="none" poster="media/nawat-pos-demo-poster.jpg" aria-label="فيديو تعريفي بمنظومة نواة بوز">
-          <source src="media/nawat-pos-demo.mp4?v=7" type="video/mp4">
-        </video>
-        <button type="button" class="snd" id="snd">🔊 شغّل بالصوت</button>
+    <div class="owner">
+      <button type="button" class="wire" id="wire" role="switch" aria-checked="true">
+        <span class="knob" aria-hidden="true"></span>
+        <span class="wire-on" data-en="Internet is on">النت شغّال</span><span class="wire-off" data-en="Internet is down">النت مقطوع</span>
+      </button>
+      <div class="phone">
+        <p data-en="The owner's phone">هاتف صاحب المحل</p>
+        <strong><bdi id="today">1,284.50</bdi></strong>
+        <span data-en="LYD sold today">د.ل مبيعات اليوم</span>
+        <p class="state" id="state" aria-live="polite"></p>
       </div>
     </div>
   </div>
+  <p class="note" data-en="A working illustration with made-up figures. The real program does far more.">تجربة توضيحية بأرقام وهمية. البرنامج الحقيقي فيه أكثر بكثير.</p>
 </section>
 
-<section id="start" class="below">
-  <div class="wrap">
-    <div class="head center rv">
-      <div class="kicker">ابدأ في دقيقة</div>
-      <h2>ثلاث خطوات وتبدأ تبيع 🚀</h2>
+<section class="day" id="day">
+  <h2 data-en="A full day in your shop, nothing on paper.">يوم كامل في محلك، بلا دفاتر.</h2>
+  <div class="hours">
+    <div class="list" role="tablist" aria-orientation="vertical" id="hours">
+      <button role="tab" aria-selected="true" data-shot="app-stock"><time>8:00</time><span><b data-en="You open, and know what's short">تفتح، وتعرف شن ناقص</b><i data-en="Low stock and items close to expiry are in front of you before the first customer.">الأصناف الناقصة والقريبة من الانتهاء قدامك قبل أول زبون.</i></span></button>
+      <button role="tab" aria-selected="false" data-shot="app-pos"><time>11:30</time><span><b data-en="The queue moves">الطابور يمشي</b><i data-en="Scan the barcode, take cash, card, transfer or part of each, and the receipt prints.">امسح الباركود، واقبض نقدي أو بطاقة أو حوالة أو خليط، والإيصال يطلع.</i></span></button>
+      <button role="tab" aria-selected="false" data-shot="app-debts"><time>17:00</time><span><b data-en="“Put it on my tab”">«سجّلها عليّ»</b><i data-en="Every debt has a name, a due date, part payments and a WhatsApp reminder.">كل دين باسم صاحبه وموعده، وسداد على دفعات، وتذكير على واتساب.</i></span></button>
+      <button role="tab" aria-selected="false" data-shot="app-home"><time>22:00</time><span><b data-en="You close, and know what you made">تقفل، وتعرف شن ربحت</b><i data-en="Cash in the drawer, expenses and net profit, on one screen.">النقدي في الدرج والمصروفات وصافي الربح في شاشة واحدة.</i></span></button>
+      <button role="tab" aria-selected="false" data-shot="ph-sales" data-tall><time>23:00</time><span><b data-en="You check from home">تراجع من الحوش</b><i data-en="With the cloud, the same figures open on your phone, invoice by invoice.">مع النسخة السحابية، نفس الأرقام على هاتفك فاتورة بفاتورة.</i></span></button>
     </div>
-    <div class="steps">
-      <div class="step rv"><span class="e">⬇️</span><h3>حمّل</h3><p>ملف التثبيت لـ Windows من الزر تحت.</p></div>
-      <div class="step rv"><span class="e">⚙️</span><h3>ثبّت</h3><p>شغّل الملف واتبع خطوات التثبيت.</p></div>
-      <div class="step rv"><span class="e">✅</span><h3>ابدأ البيع</h3><p>سجّل الدخول، ضيف منتجاتك أو استوردها من Excel، وابدأ.</p></div>
-    </div>
-    <div class="center rv" style="margin-top:34px">
-      <a class="btn btn-main js-dl" id="dl" href="https://github.com/Mosab-swissi/nawat-company/releases/download/v3.8.5/Nawat-POS-Setup-3.8.5.exe">⬇️ تحميل نواة بوز لـ Windows</a>
-      <p class="sub" style="margin-top:12px;font-size:14px">النسخة التجريبية كاملة ومجانية 30 يوماً · يحتاج Windows 10 أو أحدث (64-bit)</p>
-    </div>
-    <div class="center rv" id="support" style="margin-top:30px">
-      <p class="sub" style="font-size:15px">تحتاج مساعدة عن بُعد؟ نزّل أحد البرنامجين من موقعه الرسمي، وافتحه، وابعت لفريق نواة الرقم اللي يظهر لك.</p>
-      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px">
-        <a class="btn btn-ghost" href="https://www.teamviewer.com/en/download/" target="_blank" rel="noopener noreferrer">🖥️ TeamViewer (الموقع الرسمي)</a>
-        <a class="btn btn-ghost" href="https://anydesk.com/en/downloads/windows" target="_blank" rel="noopener noreferrer">🖥️ AnyDesk (الموقع الرسمي)</a>
-      </div>
-      <p class="sub" style="margin-top:12px;font-size:13px;color:#f59e0b">⚠️ لا تعطي الرقم أو الكود إلا لفريق نواة، ولا لأي شخص يتصل بك ويدّعي أنه منا.</p>
-    </div>
+    <figure class="screen"><img id="shot" src="media/app-stock.webp" alt="" width="1600" height="960"><figcaption data-en="Real screens from Nawat, with sample data.">شاشات حقيقية من نواة ببيانات تجريبية.</figcaption></figure>
   </div>
 </section>
 
-<section id="qr" class="below">
-  <div class="wrap">
-    <div class="qrbox rv">
-      <div>
-        <div class="kicker">امسح · شارك · اطبع</div>
-        <h2>كود واحد يوصّل محلك لـ <span style="color:var(--gold)">نواة بوز</span></h2>
-        <p class="sub only-desktop">صوّب كاميرا الموبايل على الكود، ويفتحلك الموقع على طول. ابعته لأي صاحب محل تعرفه.</p>
-        <p class="sub only-phone" style="display:none">نواة بوز تتثبت على كمبيوتر Windows. ابعت الرابط لنفسك أو لصاحب المحل، وحمّلها من الكمبيوتر.</p>
-        <div class="qrsteps"><span>📱 امسح</span><span>💻 افتح على الكمبيوتر</span><span>⬇️ حمّل وجرّب 30 يوماً</span></div>
-        <div class="qrshare">
-          <a class="btn btn-main" id="qrWa" href="https://wa.me/?text=%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%D9%86%D9%88%D8%A7%D8%A9%20%D8%A8%D9%88%D8%B2%20%D9%84%D9%84%D9%85%D8%AD%D9%84%D8%A7%D8%AA%20%E2%80%94%20%D8%AD%D9%85%D9%91%D9%84%D9%87%D8%A7%20%D9%85%D9%86%20%D8%A7%D9%84%D9%83%D9%85%D8%A8%D9%8A%D9%88%D8%AA%D8%B1%3A%20https%3A%2F%2Fnawat.net.ly%2F%23start" target="_blank" rel="noopener">💬 ابعت الرابط على واتساب</a>
-          <button class="btn btn-ghost" type="button" id="qrShare">🔗 مشاركة / نسخ الرابط</button>
-        </div>
-        <p class="sub" style="margin:22px 0 10px;font-size:14px">ملفات الحملة جاهزة للطباعة والنشر:</p>
-        <div class="qrfiles">
-          <a class="btn btn-ghost" href="media/qr/nawat-poster-a4.pdf" download>🖨️ بوستر A4 (PDF)</a>
-          <a class="btn btn-ghost" href="media/qr/nawat-poster-a4.png" download>🖼️ بوستر للسوشيال (PNG)</a>
-          <a class="btn btn-ghost" href="media/qr/nawat-sticker-10cm.pdf" download>🏷️ ملصق 10×10 سم</a>
-          <a class="btn btn-ghost" href="media/qr/nawat-qr.png" download>▦ الكود PNG</a>
-          <a class="btn btn-ghost" href="media/qr/nawat-qr.svg" download>✒️ الكود SVG</a>
-        </div>
-      </div>
-      <div class="qrcard"><img src="media/qr/nawat-qr.svg" alt="كود QR لموقع nawat.net.ly" width="300" height="300" loading="lazy"><span class="scanline" aria-hidden="true"></span></div>
-    </div>
+<section class="trades" id="trades">
+  <h2 data-en="Pick your trade. Nawat shows the tools it needs.">اختار نشاطك، ونواة تطلّع أدواته بس.</h2>
+  <div class="signs" id="signs" role="tablist"></div>
+  <div class="trade" id="trade" role="tabpanel" aria-live="polite"></div>
+</section>
+
+<section class="assistant" id="assistant">
+  <div class="ask">
+    <h2 data-en="Ask it the way you talk.">اسأله بكلامك.</h2>
+    <p data-en="The assistant knows your shop's figures. It answers, suggests and prepares the work, and does nothing until you say yes. When the internet is down it still answers from your own numbers.">المساعد يعرف أرقام محلك. يجاوب ويقترح ويجهّز الشغل، وما ينفّذ شي إلا لما توافق. ولو النت مقطوع يكمّل يجاوبك من أرقامك.</p>
+    <div class="prompts" id="prompts"></div>
+  </div>
+  <div class="talk" id="talk" aria-live="polite"></div>
+</section>
+
+<section class="pair" id="computers">
+  <figure><img src="media/two-tills.webp" alt="كمبيوترين في محل واحد يخدموا على نفس البيانات" data-en-alt="Two computers in one shop on the same data" width="1400" height="860" loading="lazy"></figure>
+  <div>
+    <h2 data-en="Two tills, one shop, no internet.">كاشيرين في محل واحد، وبلا نت.</h2>
+    <p data-en="Link a second computer to the main one over the shop's own network. Both sell from the same stock and the same accounts, and neither needs the internet.">اربط كمبيوتر ثاني بالرئيسي على شبكة المحل نفسها. الزوز يبيعوا من نفس المخزون ونفس الحسابات، وما يحتاجوش إنترنت.</p>
+    <p class="cost" id="pairCost"></p>
+    <p class="fine" data-en="The main computer must be on while the second one is selling.">الكمبيوتر الرئيسي لازم يكون شغّال والثاني يبيع.</p>
   </div>
 </section>
 
-<div class="qrtoast" id="qrToast" role="status"><span>👋 أهلاً! <b>نواة بوز</b> للكمبيوتر — ابعت الرابط لنفسك وحمّلها من هناك.</span><a class="btn btn-main" href="#qr" style="padding:9px 14px;font-size:14px">كيف؟</a><button class="x" type="button" aria-label="إغلاق">×</button></div>
-
-<section id="services" class="below">
-  <div class="wrap">
-    <div class="head center rv">
-      <div class="kicker">أكثر من نقطة بيع</div>
-      <h2>حلول برمجية على مقاس شغلك 💡</h2>
-      <p class="sub">قسم البرمجيات والخدمات الإلكترونية في شركة الوسيط يبني لك اللي تحتاجه.</p>
-    </div>
-    <div class="services">
-      <div class="card rv"><div class="ic">🌐</div><h3>مواقع الويب</h3><p>مواقع تعريفية، متاجر إلكترونية، وصفحات هبوط سريعة ومجهزة لمحركات البحث.</p></div>
-      <div class="card rv"><div class="ic">📲</div><h3>تطبيقات الهواتف</h3><p>تطبيقات أندرويد وآيفون توصّل خدماتك لزبائنك بسهولة.</p></div>
-      <div class="card rv"><div class="ic">🧩</div><h3>أنظمة مخصصة</h3><p>أنظمة إدارية من الصفر للتفاصيل اللي ما توفرهاش البرامج الجاهزة.</p></div>
-    </div>
+<section class="film" id="demo">
+  <h2 data-en="Watch it work.">شوفها وهي تخدم.</h2>
+  <div class="reel">
+    <video id="film" preload="none" playsinline controls poster="media/film-poster.webp" width="1280" height="720"><source src="media/nawat-film.mp4" type="video/mp4"></video>
+    <div class="chapters" id="chapters"></div>
   </div>
 </section>
 
-<section id="faq" class="below">
-  <div class="wrap" style="max-width:820px">
-    <div class="head center rv"><div class="kicker">أسئلة متكررة</div><h2>عندك سؤال؟ 🤔</h2></div>
-    <details class="rv"><summary>هل المنظومة تشتغل بدون إنترنت؟</summary><p>نعم. نسخة Windows تبيع وتحفظ كل شي على الجهاز، ولما يرجع الإنترنت تتزامن مع السحابة لو مفعّلها.</p></details>
-    <details class="rv"><summary>كيف تتفعّل الرخصة؟</summary><p>الرخصة مدى الحياة وتتفعّل برقم جهازك (HWID). تواصل معنا على واتساب لتفعيلها.</p></details>
-    <details class="rv"><summary>هل تدعم الباركود والطابعات الحرارية؟</summary><p>نعم، تدعم قارئات الباركود والطابعات الحرارية وطباعة A4 وPDF، وطباعة ملصقات الباركود.</p></details>
-    <details class="rv"><summary>نقدر نتابع المحل من برّا؟</summary><p>نعم، مع النسخة السحابية تشوف المبيعات والأرقام من المتصفح، والجهاز في المحل يتزامن معاها.</p></details>
-    <details class="rv"><summary>شنو هو مساعد نوات الذكي؟</summary><p>خدمة مدفوعة مع النسخة السحابية والمتجر الإلكتروني: مساعد يحلل مبيعاتك ومصاريفك وأداء موظفينك، يضيف ويعدّل المنتجات ويحطلها صور مجانية، ويقرا صور فواتير الموردين ويسجّلها بعد مراجعتك. ما ينفّذ شي إلا بموافقتك، وبدون إنترنت يكمل بأرقام محلك وقراءة الفواتير على الجهاز.</p></details>
-    <details class="rv"><summary>شنو يصير بعد الثلاثين يوماً التجريبية؟</summary><p>تواصل معنا على واتساب لتفعيل الرخصة على جهازك.</p></details>
+<section class="prices" id="prices">
+  <div class="phead">
+    <h2 data-en="Clear prices.">أسعار واضحة.</h2>
+    <p data-en="Start with 30 free days: till, stock, debts and profit, all open. No card, no commitment.">ابدأ بـ30 يومًا مجانًا: الكاشير والمخزون والديون والأرباح كلها مفتوحة. بلا بطاقة وبلا التزام.</p>
+    <p class="offer" id="offer" hidden></p>
+  </div>
+  <div class="board" id="board"></div>
+  <div class="extras" id="extras"></div>
+  <p class="lyd" id="lyd"></p>
+</section>
+
+<section class="start" id="start">
+  <div>
+    <h2 data-en="Install it and sell today.">ركّبها، وبيع اليوم.</h2>
+    <p class="quick"><b data-en="Just want a look?">تبي تشوفها بس؟</b> <span data-en="Open a trial shop full of sample data, on your phone or computer. Nothing to install, no account.">افتح محل تجريبي معبّي ببيانات، من هاتفك أو كمبيوترك. بلا تنزيل وبلا حساب.</span> <a data-demo href="https://app.nawat.net.ly/?demo=1" data-en="Open the trial shop">افتح المحل التجريبي</a></p>
+    <ol>
+      <li><span data-en="Download the file on a Windows computer.">نزّل الملف على كمبيوتر ويندوز.</span></li>
+      <li><span data-en="Open it and follow the steps. If Windows shows a blue “Windows protected your PC” page, press More info, then Run anyway. Windows shows it for programs it does not know yet; download Nawat only from this page.">افتحه وتبّع الخطوات. لو طلعت شاشة زرقاء «Windows protected your PC»، اضغط <bdi>More info</bdi> وبعدها <bdi>Run anyway</bdi>. ويندوز يطلّعها لأي برنامج ما يعرفهش، فنزّل نواة من الصفحة هذي بس.</span></li>
+      <li><span data-en="Press “Sign in and start”. The user name is admin and the password is admin, and it asks you right away for a password of your own. You need nothing from us to begin.">اضغط «ادخل وابدأ». الاسم <bdi>admin</bdi> وكلمة المرور <bdi>admin</bdi>، وعلى طول يطلب منك كلمة مرور خاصة بيك. ما تحتاج مننا شي باش تبدا.</span></li>
+      <li><span data-en="Add your products, or bring them in from Excel, and start selling.">ضيف أصنافك أو جيبها من Excel، وابدأ تبيع.</span></li>
+    </ol>
+  </div>
+  <div class="get">
+    <a class="btn gold big" id="get" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-en="Download Nawat for Windows">نزّل نواة لويندوز</span></a>
+    <a class="linux" id="getLinux" href="#" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-en="Linux computer? Download the Linux version">جهازك لينكس؟ نزّل نسخة لينكس</span></a>
+    <p><span data-en="Version">الإصدار</span> <bdi id="ver"></bdi> · Windows 10 <span data-en="or newer, 64-bit">أو أحدث، 64-bit</span> · <bdi>245 MB</bdi></p>
+    <p class="onphone"><span data-en="On your phone now? Send yourself the link and open it on the computer.">فاتح من الهاتف؟ ابعت الرابط لنفسك وافتحه من الكمبيوتر.</span> <a id="send" href="#">ابعته على واتساب</a></p>
+    <p class="back"><b data-en="Updates never lock you in.">التحديث ما يحبسكش.</b> <span data-en="Didn't like the last one? Take a backup from Settings and install the previous version:">ما عجبكش آخر تحديث؟ خوذ نسخة احتياطية من الإعدادات وركّب النسخة اللي قبله:</span> <a id="prev" href="#"></a></p>
   </div>
 </section>
 
-<section class="below">
-  <div class="wrap">
-    <div class="band rv">
-      <h2>جاهز تنظّم محلك؟ ✨</h2>
-      <p class="sub" style="margin:0 auto;color:#dbe4ff">حمّل النسخة التجريبية اليوم، ولو عندك أي سؤال فريقنا على واتساب.</p>
-      <div class="cta">
-        <a class="btn btn-main js-dl" href="#start" style="background:#fff;color:#1e1b4b">⬇️ حمّل مجاناً</a>
-        <a class="btn btn-ghost" href="https://wa.me/218923497337?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%D9%86%D9%88%D8%A7%D8%A9%20%D8%A8%D9%88%D8%B2" target="_blank" rel="noopener">💬 كلّمنا على واتساب</a>
-      </div>
-    </div>
-  </div>
+<section class="faq" id="faq">
+  <h2 data-en="Questions we hear every day">أسئلة نسمعها كل يوم</h2>
+  <div id="qa"></div>
 </section>
+</main>
 
-<footer>
-  <div class="wrap">
-    <div>
-      <a href="#top" class="brand" style="font-size:18px"><img src="media/nawat-mark.png" alt="" width="30" height="30" loading="lazy">نواة للأنظمة<b>.</b></a>
-      <p style="margin-top:8px">© 2026 نواة للأنظمة البرمجية. جميع الحقوق محفوظة.</p>
-      <p id="prev-version" style="margin-top:6px;font-size:12px;opacity:.7">لم يعجبك التحديث الأخير؟ <a href="https://github.com/Mosab-swissi/nawat-company/releases/download/v3.8.4/Nawat-POS-Setup-3.8.4.exe" rel="noopener">حمّل النسخة السابقة 3.8.4</a> (خذ نسخة احتياطية من الإعدادات قبل التركيب).</p>
-    </div>
-    <a class="parent" href="waseet/">🏛️ إحدى خدمات شركة الوسيط</a>
+<footer class="contact" id="contact">
+  <div class="call">
+    <h2 data-en="Talk to us.">كلّمنا.</h2>
+    <a class="number" data-wa href="#"><bdi data-phone>+218 92 349 7337</bdi></a>
+    <p><span data-en="WhatsApp and calls">واتساب ومكالمات</span><br><a id="mail" href="#"><bdi></bdi></a></p>
+  </div>
+  <div class="help">
+    <h3 data-en="Remote help">مساعدة عن بُعد</h3>
+    <p data-en="Install one of these from its official site, open it, and send us the number it shows.">نزّل واحد من البرنامجين من موقعه الرسمي، افتحه، وابعتلنا الرقم اللي يظهر.</p>
+    <p><a href="https://www.teamviewer.com/en/download/" rel="noopener" target="_blank">TeamViewer</a> <a href="https://anydesk.com/en/downloads/windows" rel="noopener" target="_blank">AnyDesk</a></p>
+    <p class="warn" data-en="Give that number only to the Nawat team, on the number written here.">الرقم هذا تعطيه لفريق نواة بس، وعلى الرقم المكتوب هنا.</p>
+  </div>
+  <div class="share" id="qr">
+    <img src="media/qr/nawat-qr.svg" alt="رمز QR لموقع نواة" width="132" height="132" loading="lazy">
+    <div><h3 data-en="Know a shop owner?">تعرف صاحب محل؟</h3><p><a id="share" href="#" data-en="Send them Nawat">ابعتله نواة</a></p>
+    <p class="files"><a href="media/qr/nawat-poster-a4.pdf" data-en="A4 poster">بوستر A4</a> <a href="media/qr/nawat-sticker-10cm.pdf" data-en="Sticker">ملصق</a> <a href="media/qr/nawat-qr.png" data-en="QR image">صورة الرمز</a></p></div>
+  </div>
+  <div class="end">
+    <span>© 2026 <span data-en="Nawat Software Systems">نواة للأنظمة البرمجية</span></span>
+    <a href="waseet/" data-en="Part of Al-Waseet">إحدى خدمات شركة الوسيط</a>
+    <a href="privacy.html" data-en="Privacy and terms">الخصوصية والشروط</a>
+    <a href="https://app.nawat.net.ly" id="signin" data-en="Sign in">دخول النسخة السحابية</a>
   </div>
 </footer>
-
-<a class="wa" href="https://wa.me/218923497337?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%A8%D9%8A%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%A3%D9%83%D8%AB%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9%20%D9%86%D9%88%D8%A7%D8%A9%20%D8%A8%D9%88%D8%B2" target="_blank" rel="noopener" aria-label="تواصل معنا على واتساب">
-  <span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25d366" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.5L3 29l7.1-1.9c1.9 1 4 1.6 6 1.6 7 0 12.7-5.6 12.7-12.6C28.8 8.6 23 3 16 3zm0 23.4c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.2 1.1 1.1-4.1-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 9.8 10 5.1 16 5.1s10.7 4.7 10.7 10.6S21.9 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span>
-  <span>راسلنا على واتساب</span>
-</a>
-
-<script>
-(function(){
-  var nav=document.getElementById('nav');
-  var onScroll=function(){nav.classList.toggle('solid',window.scrollY>20)};
-  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
-
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var els=document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window&&!reduce){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-    els.forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-  }else{els.forEach(function(el){el.classList.add('in')})}
-
-  // Demo video: tilt flattens and playback starts only when it is on screen.
-  var frame=document.getElementById('frame'),vid=document.getElementById('vid'),snd=document.getElementById('snd');
-  snd.addEventListener('click',function(){vid.currentTime=0;vid.muted=false;vid.play()});
-  vid.addEventListener('volumechange',function(){snd.hidden=!vid.muted});
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){frame.classList.add('in');var p=vid.play();if(p&&p.catch)p.catch(function(){})}
-      else if(!vid.paused){vid.pause()}
-    })},{threshold:.35}).observe(frame);
-  }
-
-  // QR visitors on a phone: the app is for Windows, so offer to send the link to the computer.
-  var phone=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
-  if(phone){document.documentElement.classList.add('is-phone');
-    document.querySelectorAll('.only-desktop').forEach(function(e){e.style.display='none'});
-    document.querySelectorAll('.only-phone').forEach(function(e){e.style.display=''});}
-  var shareBtn=document.getElementById('qrShare'),link='https://nawat.net.ly/#start';
-  if(shareBtn)shareBtn.addEventListener('click',function(){
-    if(navigator.share){navigator.share({title:'نواة بوز',text:'منظومة نواة بوز للمحلات — حمّلها من الكمبيوتر',url:link}).catch(function(){});return}
-    if(navigator.clipboard){navigator.clipboard.writeText(link).then(function(){shareBtn.textContent='✅ تم نسخ الرابط'})}
-  });
-  var toast=document.getElementById('qrToast');
-  if(toast&&phone&&/[?&]src=qr\b/.test(location.search)){
-    setTimeout(function(){toast.classList.add('show')},1200);
-    toast.querySelector('.x').addEventListener('click',function(){toast.classList.remove('show')});
-    toast.querySelector('a').addEventListener('click',function(){toast.classList.remove('show')});
-  }
-
-  // Pointer tilt for the hero device: desktop mouse only, one transform per frame.
-  var scene=document.getElementById('scene');
-  if(!reduce&&window.matchMedia('(hover: hover) and (pointer: fine)').matches){
-    var raf=0,tx=0,ty=0;
-    window.addEventListener('mousemove',function(e){
-      tx=(e.clientX/window.innerWidth-.5);ty=(e.clientY/window.innerHeight-.5);
-      if(!raf)raf=requestAnimationFrame(function(){raf=0;scene.style.transform='rotateY('+(-14+tx*14)+'deg) rotateX('+(8-ty*10)+'deg)'});
-    },{passive:true});
-  }
-})();
-</script>
+<a class="float" data-wa href="#" aria-label="راسلنا على واتساب" data-en-label="Message us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.300-4A8 8 0 1 1 8.200 18.800z"/><path d="M9 9.500c0 3 2.500 5.500 5.500 5.500l1-1.600-2-1-1 .8a4 4 0 0 1-1.700-1.700l.8-1-1-2z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+<script src="prices.js"></script><script src="art.js"></script><script src="site.js"></script>
 </body>
 </html>
