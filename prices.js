@@ -32,8 +32,8 @@ window.NAWAT = {
     email: 'mzmssf@gmail.com',
   },
 
-  version: '3.8.6',
-  previous: '3.8.5',
+  version: '4.0.0',
+  previous: '3.8.6',
   download: (v) => `https://github.com/Mosab-swissi/nawat-company/releases/download/v${v}/Nawat-POS-Setup-${v}.exe`,
 
   // نسخة لينكس. اكتب رقم الإصدار بعد رفع ملفها على GitHub، وعندها فقط يظهر زرها. فارغ = الزر مخفي.
